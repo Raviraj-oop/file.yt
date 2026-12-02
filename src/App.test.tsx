@@ -28,11 +28,11 @@ beforeEach(() => localStorage.clear());
 
 test('home page shows the main heading', async () => {
   open('/');
-  expect(await screen.findByRole('heading', { level: 1, name: /AI-Driven Solutions for a Smarter Tomorrow/i }, { timeout: 15000 })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { level: 1, name: /Unlock the Power of Quantum AI/i }, { timeout: 15000 })).toBeInTheDocument();
 }, 20000);
 
 test.each(['/LogIn', '/AdminPanel', '/AdminPanel/VendorTable', '/AdminPanel/CustomerTable'])('%s is closed and shows the home page', async (path) => {
   open(path);
-  expect(await screen.findByRole('heading', { level: 1, name: /AI-Driven Solutions for a Smarter Tomorrow/i }, { timeout: 15000 })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { level: 1, name: /Unlock the Power of Quantum AI/i }, { timeout: 15000 })).toBeInTheDocument();
   expect(screen.queryByRole('heading', { name: 'Log In' })).toBeNull();
 }, 20000);

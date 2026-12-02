@@ -1,8 +1,8 @@
-import { ArrowRight, Bot, CheckCircle2, CloudCog, Code2, Compass, Database, Factory, GraduationCap, HeartPulse, Landmark, Plane, ShieldCheck, ShoppingCart, Smartphone, Sparkles } from "lucide-react";
+import { CheckCircle2, Code2, Compass, Factory, GraduationCap, HeartPulse, Landmark, Plane, ShoppingCart, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
-import Cards from "../../../components/Cards/Cards.component";
+import HomeServicesCarousel from "./HomeServicesCarousel";
 import HeroCarousel from "../../../components/HeroCarousel/HeroCarousel";
-import WorkflowVisual from "../../../components/WorkflowVisual/WorkflowVisual";
+import { HeroBackdrop, HeroCarouselArrows, useHeroCarousel } from "../../../components/HeroCarousel/HeroImageCarousel";
 import Button from "../../../components/ui/Button";
 import CountUp from "../../../components/ui/CountUp";
 import Reveal from "../../../components/ui/Reveal";
@@ -12,10 +12,8 @@ import mockData from "../../../Mockdata/MockData";
 import carasoulData from "../../../Mockdata/CarasoulData";
 import handshake from "../../../assets/optimized/handshake.webp";
 import splitList from "../../../utils/splitList";
-import SolutionsGrid, { solutions } from "../../../components/sections/SolutionsGrid";
+import { solutions } from "../../../components/sections/SolutionsGrid";
 import TechnologyHighlights from "../../../components/sections/TechnologyHighlights";
-
-const serviceIcons = [Bot, Smartphone, CloudCog, Database, ShieldCheck];
 
 const whatWeDo = [
   { icon: Compass, title: "AI Strategy & Consulting", desc: "Tailored roadmaps to integrate AI into your workflows effectively." },
@@ -42,28 +40,37 @@ const [heroLead, ...heroRest] = carasoulData[0].content.split("\n").map((p) => p
 
 const DashBoard = () => {
   useDocumentTitle();
+  const heroCarousel = useHeroCarousel();
+  const { slide } = heroCarousel;
   return (
     <>
       {/* Hero */}
-      <section className="home-hero relative isolate overflow-hidden">
-        <div className="hero-grid absolute inset-0 -z-10" aria-hidden="true" />
-        <div className="aurora aurora-a -z-10 right-[-8rem] top-[-6rem] h-[26rem] w-[26rem] sm:h-[34rem] sm:w-[34rem]" aria-hidden="true" />
-        <div className="aurora aurora-b -z-10 bottom-[-12rem] left-[-10rem] h-[24rem] w-[24rem] opacity-40" aria-hidden="true" />
-        <div className="page relative grid items-center gap-5 pb-8 pt-6 sm:pb-9 sm:pt-8 lg:grid-cols-[1.02fr_1fr]">
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <h1 className="home-headline font-extrabold text-white">AI-Driven Solutions for a <span>Smarter Tomorrow</span></h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">{heroLead}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button to="/Services" size="lg">
-                Explore Services <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
-              </Button>
-              <Button to="/ContactUs" size="lg" variant="outlineLight">Contact us</Button>
+      <section className="home-hero relative isolate overflow-hidden touch-pan-y" aria-label="AI highlights" {...heroCarousel.sectionProps}>
+        <HeroBackdrop carousel={heroCarousel} />
+        <div className="page relative grid items-center gap-5 pb-8 pt-6 sm:pb-9 sm:pt-8 lg:grid-cols-[1.02fr_1fr] 2xl:max-w-none 2xl:px-24">
+          <motion.div className="2xl:max-w-[572px]" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <div className="relative">
+              {/* Reserve the original copy footprint so the hero keeps its height as slides change. */}
+              <div className="invisible" aria-hidden="true">
+                <div className="home-headline font-extrabold [text-wrap:balance]">AI-Driven Solutions for a Smarter Tomorrow</div>
+                <div className="mt-5 max-w-xl text-base leading-relaxed [text-wrap:pretty] sm:text-lg">{heroLead}</div>
+              </div>
+              <motion.div
+                key={slide.file}
+                className="absolute inset-0 flex flex-col justify-center [text-shadow:0_1px_8px_#080d20]"
+                initial={{ opacity: 0.65 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.35 }}
+              >
+                <h1 className={`home-headline font-extrabold text-white ${slide.file === "ai-human-interaction-hd.webp" ? "xl:!text-[clamp(2rem,3.3vw,2.875rem)]" : ""}`}>{slide.heading} <span>{slide.emphasis}</span></h1>
+                <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">{slide.description}</p>
+              </motion.div>
             </div>
           </motion.div>
-          <motion.div initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.12 }}>
-            <div className="float-slow mx-auto max-w-lg lg:max-w-sm"><div className="workflow-frame"><WorkflowVisual /></div></div>
-          </motion.div>
+          <div className="mx-auto aspect-[620/460] w-full max-w-lg lg:max-w-sm" aria-hidden="true" />
         </div>
+        <p className="sr-only" aria-live="polite">{slide.alt}</p>
+        <HeroCarouselArrows carousel={heroCarousel} />
       </section>
 
       <TechnologyHighlights />
@@ -74,13 +81,7 @@ const DashBoard = () => {
           <SectionHeader title="Our AI & Technology Services" intro="From AI development to cloud infrastructure — end-to-end solutions tailored to your business goals." />
           <Button to="/Services" variant="secondary" className="self-start md:self-auto">Explore Services</Button>
         </div>
-        <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
-          {mockData.map((data, i) => (
-            <Reveal key={data.title} delay={(i % 3) * 0.07} className={`${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${i === 4 ? "md:col-span-2" : ""}`}>
-              <Cards title={data.title} content={data.content} icon={serviceIcons[i]} />
-            </Reveal>
-          ))}
-        </div>
+        <HomeServicesCarousel />
       </section>
 
       {/* What we do */}
@@ -171,14 +172,6 @@ const DashBoard = () => {
         <Reveal className="mt-5"><HeroCarousel /></Reveal>
       </section>
 
-      {/* Solutions */}
-      <section className="page py-8 sm:py-10">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeader title="Solutions We've Built" intro="Real AI systems delivering measurable value for our clients." />
-          <Button to="/Products#our-delivery" variant="secondary" className="self-start md:self-auto">See Our Delivery</Button>
-        </div>
-        <SolutionsGrid showWebsiteAddress={false} />
-      </section>
     </>
   );
 };

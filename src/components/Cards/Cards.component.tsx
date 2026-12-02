@@ -4,6 +4,7 @@ import { Check, LucideIcon } from 'lucide-react';
 interface ICardProps {
   title: string;
   content: string;
+  description?: string;
   icon?: LucideIcon;
   className?: string;
 }
@@ -23,7 +24,7 @@ export const parseService = (content: string) => {
   };
 };
 
-const Cards = ({ title, content, icon: Icon, className = '' }: ICardProps): React.JSX.Element => {
+const Cards = ({ title, content, description, icon: Icon, className = '' }: ICardProps): React.JSX.Element => {
   const { bullets, technologies } = parseService(content);
   return (
     <article className={`card card-hover card-glow group flex h-full flex-col p-6 ${className}`}>
@@ -33,6 +34,7 @@ const Cards = ({ title, content, icon: Icon, className = '' }: ICardProps): Reac
         </span>
       )}
       <h3 className="text-xl font-bold">{title}</h3>
+      {description && <p className="mt-3 text-[15px] leading-relaxed text-ink-600">{description}</p>}
       <ul className="mb-7 mt-5 space-y-2.5">
         {bullets.map((b) => (
           <li key={b} className="flex gap-3 text-[15px] leading-relaxed text-ink-600">

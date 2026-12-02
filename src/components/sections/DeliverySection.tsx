@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import { deliveries } from '../../Mockdata/Brochure';
 import Reveal from '../ui/Reveal';
 import SectionHeader from '../ui/SectionHeader';
+import TechnologyStack from './TechnologyStack';
 
 /** The products already delivered, with their features. */
 const DeliverySection = ({ hiddenLinks = [] }: { hiddenLinks?: readonly string[] }) => (
@@ -11,7 +12,7 @@ const DeliverySection = ({ hiddenLinks = [] }: { hiddenLinks?: readonly string[]
     <div className="page py-8 sm:py-10">
       <SectionHeader title="Our Delivery" />
       <div className="mt-5 grid gap-5 md:grid-cols-2">
-        {deliveries.map(({ name, industry, icon: Icon, description, features, solution, link, to }, i) => (
+        {deliveries.map(({ name, industry, icon: Icon, description, features, technologies, solution, link, to }, i) => (
           <Reveal key={name} delay={i * 0.08} className="h-full">
             <article className="card card-hover card-glow flex h-full flex-col p-4">
               <div className="flex items-center gap-4">
@@ -22,14 +23,17 @@ const DeliverySection = ({ hiddenLinks = [] }: { hiddenLinks?: readonly string[]
                 </div>
               </div>
               <p className="mt-4 leading-relaxed text-ink-600">{description}</p>
-              <ul className="mb-4 mt-4 space-y-2 border-t border-ink-200 pt-4">
-                {features.map((f) => (
-                  <li key={f} className="flex gap-3 text-[15px] font-medium text-ink-800">
-                    <Check size={18} className="mt-0.5 shrink-0 text-brand-600" aria-hidden="true" />
-                    {f}
-                  </li>
-                ))}
-              </ul>
+              <div className="mb-4 mt-4 grid gap-4 border-t border-ink-200 pt-4 lg:grid-cols-[minmax(0,1fr)_minmax(8rem,28%)]">
+                <ul className="min-w-0 space-y-2">
+                  {features.map((f) => (
+                    <li key={f} className="flex gap-3 text-[15px] font-medium text-ink-800">
+                      <Check size={18} className="mt-0.5 shrink-0 text-brand-600" aria-hidden="true" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <TechnologyStack technologies={technologies} />
+              </div>
               <div className="mt-auto rounded-2xl bg-brand-50 p-4">
                 <h4 className="font-bold">Solutions We Provide</h4>
                 <p className="mt-1.5 text-[15px] leading-relaxed text-ink-700">{solution}</p>

@@ -88,6 +88,7 @@ export interface Delivery {
   icon: LucideIcon;
   description: string;
   features: string[];
+  technologies?: readonly string[];
   solution: string;
   link?: string;
   /** A page or section on this website, used instead of an external link. */
@@ -97,9 +98,22 @@ export interface Delivery {
 /* Names and links match the "Solutions We've Built" section on the home page. */
 export const deliveries: Delivery[] = [
   {
+    /* From the Vipracube "ERP Introduction" deck (slides 1, 3, 4 and 5). */
+    name: 'Vipra ERP',
+    industry: 'Plastic bag manufacturing',
+    icon: Factory,
+    description: 'One web-based ERP for planning, purchase, store, production, quality, maintenance and cost, built around how plastic bag plants actually run.',
+    features: ['Material planning & indents', 'Store & live stock management', 'Vendor quotes, approvals & purchase orders', 'Goods receipt (GRN) with partial delivery', 'Shift-wise tape plant, loom & roll-down logs', 'Quality control & maintenance records', 'Cost per kg & analytics reports'],
+    solution: 'Each department works in its own screens on one cloud database, so the owner sees live numbers without registers or Excel sheets.',
+    to: '/Products#ved-erp',
+  },
+  {
     name: 'Travo Buddy',
     industry: 'Carpool industry',
     icon: Car,
+    // Admin frontend verified in this repository; iPhone app verified in the App Store.
+    // https://apps.apple.com/in/app/travobuddy/id6581229994
+    technologies: ['React (admin UI)', 'TypeScript (admin UI)', 'Redux Toolkit (admin UI)', 'iOS (mobile platform)'],
     description: 'A smart carpooling solution that connects riders and drivers seamlessly for safe, reliable, and convenient travel.',
     features: ['Carpool mobile application', 'Ride booking & scheduling system', 'Real-time location tracking', 'Driver & passenger management', 'Route optimization solutions', 'WhatsApp booking automation', 'Admin dashboard & analytics'],
     solution: 'Complete digital solutions that ensure efficient operations, seamless management, and better user experience.',
@@ -121,16 +135,6 @@ export const deliveries: Delivery[] = [
     features: ['Matrimony website & mobile app', 'User profile management', 'AI match recommendation system', 'Secure chat & communication', 'Membership & subscription system', 'Admin management dashboard', 'Analytics & user insights'],
     solution: 'Secure and user-friendly solutions that bring the right people together with trust, privacy, and smart matching technology.',
     link: 'https://www.utkarshavivah.com',
-  },
-  {
-    /* From the Vipracube "ERP Introduction" deck (slides 1, 3, 4 and 5). */
-    name: 'Vipra ERP',
-    industry: 'Plastic bag manufacturing',
-    icon: Factory,
-    description: 'One web-based ERP for planning, purchase, store, production, quality, maintenance and cost, built around how plastic bag plants actually run.',
-    features: ['Material planning & indents', 'Store & live stock management', 'Vendor quotes, approvals & purchase orders', 'Goods receipt (GRN) with partial delivery', 'Shift-wise tape plant, loom & roll-down logs', 'Quality control & maintenance records', 'Cost per kg & analytics reports'],
-    solution: 'Each department works in its own screens on one cloud database, so the owner sees live numbers without registers or Excel sheets.',
-    to: '/Products#ved-erp',
   },
 ];
 

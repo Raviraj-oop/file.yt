@@ -1,8 +1,13 @@
-import React from 'react';
-import { Bot, BrainCircuit, Check, CloudCog, Database, FileQuestion, Globe, Search, Smartphone, Workflow } from 'lucide-react';
+import { useEffect, useRef, useState, type TouchEvent } from 'react';
+import { BrainCircuit, Check, ChevronLeft, ChevronRight, CloudCog, Globe, Smartphone } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import servicesData from '../../../Mockdata/Services';
-import { aiServices, platformServices, ServiceDetail } from '../../../Mockdata/Brochure';
-import Reveal from '../../../components/ui/Reveal';
+import { aiServices, platformServices, type ServiceDetail } from '../../../Mockdata/Brochure';
+import appsImage from '../../../assets/optimized/service-apps.webp';
+import cloudImage from '../../../assets/optimized/service-cloud.webp';
+import devopsImage from '../../../assets/optimized/service-devops.webp';
+import genaiImage from '../../../assets/optimized/service-genai.webp';
+import webImage from '../../../assets/optimized/service-web.webp';
 import splitList from '../../../utils/splitList';
 import useDocumentTitle from '../../../hooks/useDocumentTitle';
 
@@ -24,56 +29,119 @@ const splitContent = (content: string) => {
 };
 
 const existing: ServiceDetail[] = servicesData.map((item, i) => ({ ...meta[i], title: item.title, ...splitContent(item.content) }));
-/* The Generative AI services come first, then apps, websites and cloud, then data and security. */
 const allServices = [existing[0], ...aiServices, ...existing.slice(1), ...platformServices];
-const generativeFeatureIcons = [BrainCircuit, Search, Workflow, Database, Bot, FileQuestion, Bot];
+const illustrations: Record<string, string> = {
+  'ai-solution': genaiImage,
+  'ai-automation': genaiImage,
+  'ai-agents': genaiImage,
+  'mobile-apps': appsImage,
+  'web-design': webImage,
+  'cloud-devops': devopsImage,
+  'data-databases': cloudImage,
+  'security-compliance': devopsImage,
+};
 
-const Services = (): React.JSX.Element => {
+const controlClass = 'absolute top-1/2 z-20 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-ink-200 bg-white text-brand-700 shadow-soft transition-colors hover:border-brand-500 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600';
+
+const Services = () => {
   useDocumentTitle('Services');
+  const { hash } = useLocation();
+  const linkedIndex = allServices.findIndex(({ id }) => hash === '#' + id);
+  const [active, setActive] = useState(Math.max(linkedIndex, 0));
+  const [hovered, setHovered] = useState(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    setActive(Math.max(linkedIndex, 0));
+  }, [linkedIndex]);
+
+  useEffect(() => {
+    if (hovered) return;
+    const timer = window.setTimeout(() => setActive((index) => (index + 1) % allServices.length), 5000);
+    return () => window.clearTimeout(timer);
+  }, [active, hovered]);
+
+  const move = (step: number) => setActive((index) => (index + step + allServices.length) % allServices.length);
+
+  function handleTouchEnd(event: TouchEvent<HTMLDivElement>) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    const end = event.changedTouches[0];
+    if (!start || !end) return;
+    const dx = end.clientX - start.x;
+    const dy = end.clientY - start.y;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+  }
+
   return (
-    <div className="page space-y-4 py-6 sm:py-8">
-      {/* The page's main heading for search engines and screen readers; the visible hero block was removed on request. */}
+    <div className="page py-6 sm:py-8">
       <h1 className="sr-only">Our AI & Technology Services</h1>
-      {allServices.map(({ id, icon: Icon, title, intro, items }) => {
-        const isGenerativeAI = id === 'ai-solution';
-        return (
-          <section key={id} id={id} className={`service-panel card-glow grid min-w-0 gap-5 rounded-3xl border border-ink-200 p-4 shadow-soft transition duration-300 hover:shadow-lift sm:p-5 ${isGenerativeAI ? '' : 'lg:grid-cols-[1fr_1.15fr] lg:gap-6'}`}>
-            <Reveal>
-              <span className="icon-tile h-11 w-11">
-                <Icon size={26} strokeWidth={1.7} />
-              </span>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
-              <p className="mt-3 text-base leading-relaxed text-ink-600 sm:text-lg">{intro}</p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              {isGenerativeAI ? (
-                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                  {items.map((feature, index) => {
-                    const FeatureIcon = generativeFeatureIcons[index] ?? Icon;
-                    return (
-                      <li key={feature} className="card flex min-w-0 items-center gap-2.5 p-3 md:flex-col md:items-start md:p-4">
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
-                          <FeatureIcon size={19} strokeWidth={1.8} aria-hidden="true" />
-                        </span>
-                        <span className="text-[15px] font-semibold leading-snug text-ink-800">{feature}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              ) : (
-                <ul className="card divide-y divide-ink-200 px-4 sm:px-4">
-                  {items.map((t) => (
-                    <li key={t} className="flex items-start gap-3 py-2.5 text-base font-medium text-ink-800">
-                      <Check size={20} className="mt-0.5 shrink-0 text-brand-600" />
-                      {t}
+      <section
+        aria-label="Our AI & Technology Services"
+        aria-roledescription="carousel"
+        className="-mx-3 max-w-6xl sm:mx-auto"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        <div className="relative px-12 sm:px-14 min-[1320px]:px-0">
+          <div
+            className="grid min-w-0 touch-pan-y"
+            onTouchStart={(event) => {
+              const touch = event.touches[0];
+              touchStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+            }}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={() => { touchStart.current = null; }}
+          >
+            {allServices.map(({ id, icon: Icon, title, intro, items }, index) => (
+              <section
+                key={id}
+                id={id}
+                aria-label={title}
+                aria-roledescription="slide"
+                aria-hidden={index !== active}
+                className={'service-panel card-glow col-start-1 row-start-1 grid min-w-0 content-start gap-4 rounded-3xl border border-ink-200 p-4 shadow-soft transition-opacity duration-500 motion-reduce:transition-none sm:gap-5 sm:p-5 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-6 ' + (index === active ? 'z-10 opacity-100' : 'pointer-events-none opacity-0')}
+              >
+                <div className="min-w-0">
+                  <span className="icon-tile h-11 w-11"><Icon size={26} strokeWidth={1.7} aria-hidden="true" /></span>
+                  <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+                  <p className="mt-3 text-base leading-relaxed text-ink-600 sm:text-lg">{intro}</p>
+                  <img
+                    src={illustrations[id]}
+                    alt=""
+                    draggable={false}
+                    className="mt-4 h-32 w-full rounded-2xl border border-ink-200 object-cover object-center sm:h-40"
+                  />
+                </div>
+                <ul className="card min-w-0 divide-y divide-ink-200 px-4">
+                  {items.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3 py-2.5 text-base font-medium text-ink-800">
+                      <Check size={20} className="mt-0.5 shrink-0 text-brand-600" aria-hidden="true" />
+                      {feature}
                     </li>
                   ))}
                 </ul>
-              )}
-            </Reveal>
-          </section>
-        );
-      })}
+              </section>
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-label="Previous service"
+            className={controlClass + ' left-0 min-[1320px]:left-auto min-[1320px]:right-full min-[1320px]:mr-3'}
+            onClick={() => move(-1)}
+          >
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next service"
+            className={controlClass + ' right-0 min-[1320px]:left-full min-[1320px]:right-auto min-[1320px]:ml-3'}
+            onClick={() => move(1)}
+          >
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
+        </div>
+      </section>
     </div>
   );
 };

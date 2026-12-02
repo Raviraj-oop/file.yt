@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowRight, Info } from 'lucide-react';
-import { erpEfficiency, erpIntro, erpJourney, erpOffers, erpWhy } from '../../Mockdata/VedErp';
+import { erpEfficiency, erpJourney, erpOffers, erpWhy } from '../../Mockdata/VedErp';
 import ErpChallengeStack from './ErpChallengeStack';
 import Reveal from '../ui/Reveal';
 import SectionHeader from '../ui/SectionHeader';
@@ -16,14 +16,7 @@ const VedErpSection = () => (
     {/* What we can also do */}
     <section id="ved-erp" className="border-t border-ink-200">
       <div className="page py-8 sm:py-10">
-        <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr] lg:items-end">
-          <SectionHeader title={erpIntro.title} intro={erpIntro.intro} />
-          <Reveal delay={0.08}>
-            <p className="text-lg leading-relaxed text-ink-600">{erpIntro.summary}</p>
-          </Reveal>
-        </div>
-
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3">
           {erpOffers.map(({ icon: Icon, title, text }, i) => (
             <Reveal key={title} delay={i * 0.07} className="h-full">
               <article className="card card-hover card-glow group h-full p-4">

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { MotionPresence as AnimatePresence } from '../ui/MotionPresence';
-import { Menu, X } from 'lucide-react';
+import { Menu, User, X } from 'lucide-react';
 import BrandLogo from '../ui/BrandLogo';
 import Button from '../ui/Button';
 
@@ -41,6 +41,16 @@ const Navbar = () => {
   const dark = overDark && !scrolled && !mobileOpen;
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 260, damping: 40, restDelta: 0.001 });
+  const loginButton = (
+    <button
+      type="button"
+      disabled
+      className="ml-3 mt-2 inline-flex shrink-0 min-h-9 cursor-not-allowed items-center gap-2 rounded-full border border-transparent px-3 py-1.5 text-sm font-semibold text-violet-100 shadow-[0_0_10px_#8b5cf633] backdrop-blur-md transition-shadow duration-200 [background:linear-gradient(135deg,#17152be6,#0b1024ed)_padding-box,linear-gradient(135deg,#ac94f8,#5543a3)_border-box] hover:shadow-[0_0_16px_#8b5cf666] motion-reduce:transition-none lg:ml-1 lg:mt-0"
+    >
+      <User size={15} strokeWidth={1.7} aria-hidden="true" />
+      Login
+    </button>
+  );
 
   return (
     <header
@@ -62,6 +72,7 @@ const Navbar = () => {
               {l.label}
             </NavLink>
           ))}
+          {loginButton}
         </div>
         <div className="hidden lg:block">
           <Button to="/ContactUs" variant={dark ? 'light' : 'primary'}>Contact us</Button>
@@ -100,6 +111,7 @@ const Navbar = () => {
                     {l.label}
                   </NavLink>
                 ))}
+                {loginButton}
               </div>
               <Button to="/ContactUs" size="lg" className="w-full">
                 Contact us
